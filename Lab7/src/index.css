@@ -1,0 +1,33 @@
+/* MDN React ToDo - official styles (public domain, MDN) */
+:root{--black:#000;--white:#fff;--red:#cd2d2d;--sds-color-gray-100:#f8f8f8;--sds-color-gray-200:#e6e6e6;--sds-color-gray-300:#d3d3d3;--sds-color-gray-400:#b3b3b3;--sds-color-gray-500:#666;--sds-color-gray-600:#4d4d4d;--sds-color-gray-700:#333;--sds-color-gray-800:#1a1a1a}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:10px}
+body{font-size:1.6rem;color:var(--sds-color-gray-700);background:var(--sds-color-gray-100);line-height:1.4;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-weight:400}
+h1,h2,h3{line-height:1.2}
+.stack-large>*+*{margin-top:2.5rem}
+.stack-small>*+*{margin-top:1.25rem}
+.todoapp{max-width:80rem;margin:2rem auto 0 auto;padding:1rem}
+.todoapp>h1{display:block;font-size:3rem;margin-top:0.6rem;text-align:center}
+.label-wrapper{margin:0 0 0.8rem 0;padding:0}
+.visually-hidden{position:absolute;height:1px;width:1px;overflow:hidden;clip:rect(1px 1px 1px 1px);clip-path:inset(50%);white-space:nowrap}
+[class*="btn__"]{font-weight:700}
+.btn{font:inherit;display:inline-block;background:var(--sds-color-gray-100);border:1px solid var(--sds-color-gray-800);border-radius:3px;cursor:pointer;padding:0.8rem 2rem 0.7rem;text-decoration:none;text-transform:capitalize}
+.btn:focus-visible{outline:3px solid #94d3f3;outline-offset:3px}
+.btn__primary{background:var(--sds-color-gray-800);color:var(--white)}
+.btn__danger{background:var(--sds-color-gray-600);color:var(--white)}
+.btn-group{display:flex;flex-wrap:wrap;gap:0.8rem}
+.toggle-btn{border-radius:999rem;background:transparent;border:1px solid var(--sds-color-gray-800)}
+.toggle-btn[aria-pressed="true"]{background:var(--sds-color-gray-800);color:var(--white)}
+.todo-list{border:1px solid var(--sds-color-gray-400);padding:1.2rem}
+.todo-list>li{border-top:2px solid var(--sds-color-gray-200)}
+.todo-list>*{padding:1.2rem}
+.todo{display:block;position:relative}
+.todo-label{flex:0 0 100%;margin-bottom:0.8rem}
+.todo-text{padding:0.8rem}
+input[type="text"]{border:2px solid var(--sds-color-gray-800);font:inherit;padding:1rem;border-radius:3px}
+.input__lg{padding:2rem;border:2px solid #000;width:70%;flex:0 0 70%}
+.label__lg{padding:2rem;font-size:1.9rem;font-weight:700;margin-bottom:1rem}
+.c-cb{display:flex;align-items:center;gap:1rem}
+.c-cb input[type="checkbox"]{width:2rem;height:2rem}
+form{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-end}
+form .btn{flex:0 0 auto}
