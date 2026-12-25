@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python — История и обзор языка</title>
+<link rel="stylesheet" href="css/normalize.css"><link rel="stylesheet" href="css/style.css"></head>
+<body><div class="container"><header><h1>Язык программирования Python</h1><p style="text-align:center;color:white">Статья по варианту: Python</p></header>
+<nav><h2>Содержание</h2><ul><li><a href="#history">История создания</a></li><li><a href="#overview">Краткий обзор языка</a></li><li><a href="#examples">Примеры кода</a></li><li><a href="#tags">Использованные теги и свойства</a></li></ul></nav>
+<main><article>
+<section id="history"><h2>1. История создания</h2>
+<figure><img class="img-left" src="images/python-logo.svg" alt="Python"><figcaption>Логотип Python</figcaption></figure>
+<p>Python был создан <em>Гвидо ван Россумом</em> в конце 1980-х годов в Нидерландах. Первая версия вышла в <strong>1991 году</strong>. Название дано в честь шоу <a href="https://ru.wikipedia.org/wiki/Python" target="_blank">«Монти Пайтон»</a>. Подробнее — <a href="https://www.python.org">python.org</a>.</p>
+<blockquote><p>«Python — это язык, который позволяет программисту выражать концепции так, как он хочет, а не так, как хочет язык».</p></blockquote>
+<p>Ключевые даты: <mark>1991</mark> — первая публикация, 2000 — Python 2, 2008 — Python 3 с несовместимыми изменениями<sup>1</sup>, H<sub>2</sub>O — не относится, но показывает теги.</p>
+<aside><p>Python 3 — актуальная версия, Python 2 завершился в 2020 году.</p></aside>
+</section>
+<section id="overview"><h2>2. Краткий обзор языка</h2>
+<figure><img class="img-right" src="images/guido.jpg" alt="Код"><figcaption>Пример кода</figcaption></figure>
+<p>Python — <span class="highlight">интерпретируемый, объектно-ориентированный</span> язык с динамической типизацией. Широко используется в веб-разработке, науке о данных, автоматизации.</p>
+<ol><li>Простой синтаксис</li><li>Большая стандартная библиотека</li><li>Кроссплатформенность</li><li>Поддержка ООП</li></ol>
+<ul class="standard"><li>Веб: Django, Flask</li><li>Данные: Pandas, NumPy</li><li>ИИ: TensorFlow, PyTorch</li></ul>
+<ul class="custom"><li>Читаемость кода</li><li>Сообщество</li><li>Модульность</li></ul>
+<h2>Таблица версий</h2>
+<table><thead><tr><th>Версия</th><th>Год</th><th>Особенности</th></tr></thead><tbody>
+<tr><td>Python 1.0</td><td>1991</td><td>Первая версия</td></tr>
+<tr><td>Python 2.0</td><td>2000</td><td>Сборщик мусора</td></tr>
+<tr><td>Python 3.0</td><td>2008</td><td>Новый синтаксис</td></tr>
+<tr><td>Python 3.12</td><td>2023</td><td>Ускорение</td></tr></tbody></table>
+<dl><dt>PEP</dt><dd>Python Enhancement Proposal — предложения по улучшению</dd></dl>
+<div class="note"><p>Совет: используйте <code>pip</code> для установки пакетов.</p></div>
+<figure><img class="img-center" src="images/python-code.jpg" alt="История"><figcaption>История Python</figcaption></figure>
+<p>Подробнее о синтаксисе см. <a href="#examples">раздел примеров</a> внутри статьи.</p>
+</section>
+<section id="examples"><h2>3. Примеры кода</h2>
+<pre><code><span class="cm"># Пример программы на Python</span>
+<span class="kw">def</span> <span class="fn">hello</span>(name):
+    <span class="fn">print</span>(<span class="str">f"Привет, {name}!"</span>)
+<span class="kw">class</span> <span class="cl">Person</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, age=<span class="num">25</span>):
+        <span class="kw">self</span>.age = age
+hello(<span class="str">"Яна"</span>)
+p = <span class="cl">Person</span>(<span class="num">30</span>)
+<span class="fn">print</span>(p.age)</code></pre>
+<p>Код выше демонстрирует <em>функции, классы и форматирование строк</em>.</p>
+</section>
+<section id="tags"><h2>Использованные теги и CSS-свойства</h2>
+<p><small>Список:</small></p>
+<p>Теги (30+): html, head, meta, title, link, body, div, header, nav, main, article, section, h1, h2, p, a, img, figure, figcaption, table, thead, tbody, tr, th, td, ol, li, ul, pre, code, span, em, strong, blockquote, aside, footer, mark, sub, sup, dl, dt, dd, small.</p>
+<p>CSS-свойства (40+): margin, padding, background, color, font-family, font-size, line-height, text-align, text-indent, text-decoration, font-weight, font-style, border, border-bottom, border-left, border-collapse, border-radius, width, max-width, display, float, clear, overflow, list-style, list-style-type, box-shadow, letter-spacing, text-transform, background-size, background-repeat, position (косвенно), cursor, vertical-align, box-sizing, flex (косвенно), opacity, visibility, z-index.</p>
+</section>
+</article></main><footer><p>© 2026 Яна. Статья создана в учебных целях. Источник: <a href="https://ru.wikipedia.org/wiki/Python">Википедия</a></p></footer></div></body></html>
