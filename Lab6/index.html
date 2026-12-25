@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Формуляр читателя библиотеки — Вариант 4 (с проверкой)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Центральная библиотека</h1><p>Формуляр читателя</p></header>
+<main>
+<form id="readerForm" action="#" method="post" novalidate>
+  <fieldset>
+    <legend>Личные данные</legend>
+    <div class="field"><label for="surname">Фамилия *</label><input type="text" id="surname" name="surname" placeholder="Фамилия" required minlength="2"><small class="error" id="err-surname"></small></div>
+    <div class="field"><label for="name">Имя *</label><input type="text" id="name" name="name" placeholder="Имя" required minlength="2"><small class="error" id="err-name"></small></div>
+    <div class="field"><label for="patronymic">Отчество</label><input type="text" id="patronymic" name="patronymic" placeholder="Отчество"><small class="error" id="err-patronymic"></small></div>
+    <div class="field"><label for="birthdate">Дата рождения *</label><input type="date" id="birthdate" name="birthdate" required><small class="error" id="err-birthdate"></small></div>
+    <div class="field"><label for="gender">Пол *</label><select id="gender" name="gender" required><option value="">Выберите…</option><option>Женский</option><option>Мужской</option></select><small class="error" id="err-gender"></small></div>
+    <div class="field"><label for="tel">Телефон *</label><input type="tel" id="tel" name="tel" placeholder="+7 (___) ___-__-__" required pattern="[0-9+() -]{10,}"><small class="error" id="err-tel"></small></div>
+    <div class="field"><label for="email">Email *</label><input type="email" id="email" name="email" placeholder="example@mail.ru" required><small class="error" id="err-email"></small></div>
+    <div class="field"><label for="address">Адрес проживания *</label><textarea id="address" name="address" placeholder="Адрес проживания" required rows="2"></textarea><small class="error" id="err-address"></small></div>
+  </fieldset>
+  <fieldset>
+    <legend>Читательский билет</legend>
+    <div class="field"><label for="card">Номер билета *</label><input type="text" id="card" name="card" placeholder="Номер читательского билета" required pattern="[0-9]{4,10}"><small class="error" id="err-card"></small></div>
+    <div class="field"><label for="regdate">Дата регистрации *</label><input type="date" id="regdate" name="regdate" required><small class="error" id="err-regdate"></small></div>
+    <div class="field"><label for="category">Категория читателя *</label><select id="category" name="category" required><option value="">Выберите…</option><option>Студент</option><option>Школьник</option><option>Преподаватель</option><option>Пенсионер</option><option>Другой</option></select><small class="error" id="err-category"></small></div>
+    <div class="field"><label for="password">Пароль для электронного каталога *</label><input type="password" id="password" name="password" placeholder="Минимум 6 символов" required minlength="6"><small class="error" id="err-password"></small></div>
+    <div class="field"><label for="books">Количество книг на руках</label><input type="number" id="books" name="books" placeholder="Количество книг" min="0" max="20" value="0"><small class="error" id="err-books"></small></div>
+    <div class="field"><label for="genre">Любимый жанр</label><input type="text" id="genre" name="genre" placeholder="Например, фантастика"><small class="error" id="err-genre"></small></div>
+    <div class="field"><label for="search">Поиск по каталогу</label><input type="search" id="search" name="search" placeholder="Поиск книги или автора"><small class="error" id="err-search"></small></div>
+    <div class="field"><label for="color">Цвет переплёта</label><input type="color" id="color" name="color" value="#3366cc"><small class="error" id="err-color"></small></div>
+    <div class="field"><label for="photo">Фото для билета</label><input type="file" id="photo" name="photo" accept="image/*"><small class="error" id="err-photo"></small></div>
+    <fieldset class="inline"><legend>Уведомления</legend>
+      <label><input type="checkbox" id="notify" name="notify" checked> Email-уведомления</label>
+      <label><input type="checkbox" id="sms" name="sms"> SMS-напоминания</label>
+    </fieldset>
+    <fieldset class="inline"><legend>Формат получения</legend>
+      <label><input type="radio" name="format" value="paper" checked> Бумажный билет</label>
+      <label><input type="radio" name="format" value="electronic"> Электронный билет</label>
+    </fieldset>
+    <div class="field"><label for="comment">Комментарий</label><textarea id="comment" name="comment" placeholder="Комментарий библиотекаря" rows="2"></textarea><small class="error" id="err-comment"></small></div>
+    <details><summary>Дополнительные параметры</summary>
+      <div class="field"><label for="progress">Заполненность формуляра</label><progress id="progress" value="30" max="100">30%</progress></div>
+      <div class="field"><label for="meter">Рейтинг читателя</label><meter id="meter" value="4" min="0" max="5">4 из 5</meter></div>
+      <div class="field"><label for="output">Предпросмотр</label><output id="output" for="name surname">Введите данные</output></div>
+      <datalist id="genres"><option value="Фантастика"></option><option value="Детектив"></option><option value="Роман"></option><option value="Научная литература"></option></datalist>
+    </details>
+  </fieldset>
+  <div class="actions">
+    <button type="submit">Отправить</button>
+    <button type="reset">Очистить</button>
+    <input type="button" value="Предпросмотр" onclick="preview()">
+    <input type="submit" value="Подтвердить">
+    <input type="reset" value="Сброс">
+  </div>
+  <p id="formError" class="form-error"></p>
+</form>
+<section id="result" hidden>
+  <h2>Данные успешно отправлены</h2>
+  <dl id="resultList"></dl>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
