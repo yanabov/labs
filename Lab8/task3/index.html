@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Посты — страницы</title><script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script><script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script><script src="https://unpkg.com/@babel/standalone/babel.min.js"></script><style>body{font-family:sans-serif;max-width:700px;margin:30px auto}nav a{margin-right:12px}.post{border:1px solid #ccc;padding:12px;margin:10px 0}input,textarea,button{padding:8px;margin:4px;display:block;width:100%}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const {useState}=React;
+function navigate(page){location.hash=page}
+function PostForm({onAdd}){const [title,setTitle]=useState('');const [text,setText]=useState('');
+ return <form onSubmit={e=>{e.preventDefault();if(!title.trim()||!text.trim())return;onAdd({title,text,date:new Date().toLocaleString()});navigate('#/')}}><h2>Добавить пост</h2><input placeholder="Название" value={title} onChange={e=>setTitle(e.target.value)}/><textarea placeholder="Текст" value={text} onChange={e=>setText(e.target.value)}/><button>Добавить</button></form>}
+function PostList({posts,onDelete}){return <div><h2>Список постов</h2>{posts.map((p,i)=><div className="post" key={i}><h3>{p.title}</h3><p>{p.text.slice(0,80)}...</p><small>{p.date}</small><button onClick={()=>navigate('#/post/'+i)}>Открыть</button><button onClick={()=>onDelete(i)}>Удалить</button></div>)}</div>}
+function PostPage({post}){if(!post)return <p>Пост не найден</p>;return <div><h2>{post.title}</h2><p>{post.text}</p><small>{post.date}</small><br/><button onClick={()=>navigate('#/')}>Назад</button></div>}
+function App(){const [posts,setPosts]=useState([]);const [hash,setHash]=useState(location.hash);
+ React.useEffect(()=>{addEventListener('hashchange',()=>setHash(location.hash))},[]);
+ let page; if(hash.startsWith('#/post/')) page=<PostPage post={posts[+hash.split('/').pop()]}/>; else if(hash==='#/add') page=<PostForm onAdd={p=>setPosts([p,...posts])}/>; else page=<PostList posts={posts} onDelete={i=>setPosts(posts.filter((_,x)=>x!==i))}/>;
+ return <div><h1>Посты</h1><nav><a href="#/">Список</a><a href="#/add">Добавить пост</a></nav>{page}</div>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

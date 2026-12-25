@@ -1,0 +1,19 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Калькулятор продуктов</title><style>body{font-family:sans-serif;max-width:800px;margin:30px auto;padding:0 16px}input,button{padding:8px;margin:4px}table{width:100%;border-collapse:collapse;margin-top:16px}td,th{border:1px solid #ccc;padding:8px}.error{color:red;font-size:13px} .total{font-weight:bold;font-size:18px;margin-top:12px}</style></head><body>
+<h1>Калькулятор продуктов</h1>
+<form id="f"><input id="name" placeholder="Название"><input id="price" type="number" step="0.01" min="0" placeholder="Цена"><input id="qty" type="number" min="1" placeholder="Количество"><button>Добавить</button><div id="err" class="error"></div></form>
+<table><thead><tr><th>Название</th><th>Цена</th><th>Количество</th><th>Сумма</th><th>Действия</th></tr></thead><tbody id="body"></tbody></table>
+<div class="total">Итого: <span id="total">0</span> ₽</div>
+<script>
+let items=[],editId=null;
+const $=id=>document.getElementById(id);
+function render(){ $('body').innerHTML=items.map((it,i)=>`<tr data-id="${i}"><td>${it.name}</td><td>${it.price}</td><td>${it.qty}</td><td>${(it.price*it.qty).toFixed(2)}</td><td><button onclick="edit(${i})">Редактировать</button><button onclick="del(${i})">Удалить</button></td></tr>`).join(''); $('total').textContent=items.reduce((s,it)=>s+it.price*it.qty,0).toFixed(2); }
+function del(i){items.splice(i,1);render()}
+function edit(i){editId=i;const it=items[i];$('name').value=it.name;$('price').value=it.price;$('qty').value=it.qty}
+$('body').addEventListener('dblclick',e=>{const tr=e.target.closest('tr');if(tr)edit(+tr.dataset.id)});
+$('f').onsubmit=e=>{e.preventDefault();const name=$('name').value.trim(),price=parseFloat($('price').value),qty=parseInt($('qty').value);
+ if(!name||isNaN(price)||price<=0||isNaN(qty)||qty<1){$('err').textContent='Заполните все поля корректно: название, цена > 0, количество >= 1';return}
+ $('err').textContent='';
+ if(editId!==null){items[editId]={name,price,qty};editId=null}else items.push({name,price,qty});
+ e.target.reset();render()};
+render();
+</script></body></html>

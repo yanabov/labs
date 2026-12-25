@@ -1,0 +1,10 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Посты на hooks</title><script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script><script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script><script src="https://unpkg.com/@babel/standalone/babel.min.js"></script><style>body{font-family:sans-serif;max-width:700px;margin:30px auto;padding:0 16px}input,textarea,button{padding:8px;margin:4px;display:block;width:100%}.post{border:1px solid #ccc;padding:12px;margin:10px 0}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const {useState}=React;
+function PostForm({onAdd}){const [title,setTitle]=useState('');const [text,setText]=useState('');const [err,setErr]=useState('');
+ const submit=e=>{e.preventDefault();if(!title.trim()||!text.trim()){setErr('Заполните название и текст');return}onAdd({title,text,date:new Date().toLocaleString()});setTitle('');setText('');setErr('')};
+ return <form onSubmit={submit}><h2>Добавить пост</h2><input placeholder="Название" value={title} onChange={e=>setTitle(e.target.value)}/><textarea placeholder="Текст" value={text} onChange={e=>setText(e.target.value)}/>{err&&<p style={{color:'red'}}>{err}</p>}<button>Добавить</button></form>}
+function PostList({posts,onDelete}){return <div><h2>Посты</h2>{posts.length===0&&<p>Пока нет постов</p>}{posts.map((p,i)=><div className="post" key={i}><h3>{p.title}</h3><p>{p.text}</p><small>{p.date}</small><button onClick={()=>onDelete(i)}>Удалить</button></div>)}</div>}
+function App(){const [posts,setPosts]=useState([]);return <div><h1>Мои посты</h1><PostForm onAdd={p=>setPosts([p,...posts])}/><PostList posts={posts} onDelete={i=>setPosts(posts.filter((_,x)=>x!==i))}/></div>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>
