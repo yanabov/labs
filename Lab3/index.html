@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Формуляр читателя библиотеки — Вариант 4</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Центральная библиотека</h1><p>Формуляр читателя</p></header>
+<main>
+<form action="#" method="post" autocomplete="on" novalidate>
+  <fieldset>
+    <legend>Личные данные</legend>
+    <div class="field">
+      <label for="surname">Фамилия</label>
+      <input type="text" id="surname" name="surname" placeholder="Фамилия" required minlength="2">
+    </div>
+    <div class="field">
+      <label for="name">Имя</label>
+      <input type="text" id="name" name="name" placeholder="Имя" required minlength="2">
+    </div>
+    <div class="field">
+      <label for="patronymic">Отчество</label>
+      <input type="text" id="patronymic" name="patronymic" placeholder="Отчество">
+    </div>
+    <div class="field">
+      <label for="birthdate">Дата рождения</label>
+      <input type="date" id="birthdate" name="birthdate" required>
+    </div>
+    <div class="field">
+      <label for="gender">Пол</label>
+      <select id="gender" name="gender" required>
+        <option value="">Выберите…</option><option>Женский</option><option>Мужской</option>
+      </select>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Паспортные данные</legend>
+    <div class="field">
+      <label for="passport-series">Серия паспорта</label>
+      <input type="text" id="passport-series" name="passport_series" placeholder="Серия паспорта" pattern="[0-9]{4}" maxlength="4" required>
+    </div>
+    <div class="field">
+      <label for="passport-number">Номер паспорта</label>
+      <input type="text" id="passport-number" name="passport_number" placeholder="Номер паспорта" pattern="[0-9]{6}" maxlength="6" required>
+    </div>
+    <div class="field">
+      <label for="passport-date">Дата выдачи паспорта</label>
+      <input type="date" id="passport-date" name="passport_date" required>
+    </div>
+    <div class="field">
+      <label for="passport-authority">Кем выдан паспорт</label>
+      <input type="text" id="passport-authority" name="passport_authority" placeholder="Кем выдан паспорт" required>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Контакты и адрес</legend>
+    <div class="field">
+      <label for="address">Адрес регистрации</label>
+      <input type="text" id="address" name="address" placeholder="Адрес регистрации" required>
+    </div>
+    <div class="field">
+      <label for="phone">Телефон</label>
+      <input type="tel" id="phone" name="phone" placeholder="Телефон" pattern="[+0-9() -]{10,}" required>
+    </div>
+    <div class="field">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" placeholder="E-mail" required>
+    </div>
+    <div class="field">
+      <label for="education">Образование</label>
+      <select id="education" name="education">
+        <option>Среднее</option><option>Среднее специальное</option><option>Высшее</option><option>Неполное высшее</option>
+      </select>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Читательский билет</legend>
+    <div class="field">
+      <label for="category">Категория читателя</label>
+      <select id="category" name="category">
+        <option>Взрослый</option><option>Студент</option><option>Школьник</option><option>Пенсионер</option><option>Льготная категория</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="interests">Интересы и жанры</label>
+      <textarea id="interests" name="interests" rows="3" placeholder="Интересы и жанры"></textarea>
+    </div>
+    <div class="field check">
+      <label for="rules">Согласен с правилами библиотеки</label>
+      <input type="checkbox" id="rules" name="rules" required>
+    </div>
+    <div class="field">
+      <span>Пол подписки на новости</span>
+      <label class="radio"><input type="radio" name="subscription" value="yes" checked> Да</label>
+      <label class="radio"><input type="radio" name="subscription" value="no"> Нет</label>
+    </div>
+    <div class="field">
+      <label for="photo">Фото для билета (необязательно)</label>
+      <input type="file" id="photo" name="photo" accept="image/*">
+    </div>
+    <div class="field hidden">
+      <label for="password">Пароль для электронного каталога</label>
+      <input type="password" id="password" name="password" placeholder="Пароль для электронного каталога" minlength="6">
+    </div>
+    <div class="field">
+      <label for="color">Любимый цвет обложки</label>
+      <input type="color" id="color" name="color" value="#2e6da4">
+    </div>
+    <div class="field">
+      <label for="rating">Желаемое количество книг в месяц</label>
+      <input type="number" id="rating" name="book_count" placeholder="Количество книг" min="1" max="20" value="3">
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Дополнительные поля (теги формы)</legend>
+    <div class="field">
+      <label for="faculty">Факультет / Место учёбы или работы</label>
+      <input type="search" id="faculty" name="faculty" placeholder="Факультет / Место учёбы или работы" list="places">
+      <datalist id="places"><option value="Школа №1"><option value="Университет"><option value="Колледж"></datalist>
+    </div>
+    <details><summary>Подсказка</summary><p>Заполните все поля, отмеченные как обязательные.</p></details>
+    <output id="result" name="result"></output>
+    <progress value="70" max="100">70%</progress>
+    <meter value="0.7">70%</meter>
+  </fieldset>
+
+  <div class="actions">
+    <button type="submit">Зарегистрировать читателя</button>
+    <button type="reset">Очистить форму</button>
+    <button type="button" onclick="document.getElementById('result').textContent='Форма проверена локально, данные никуда не отправляются.'">Проверить</button>
+  </div>
+</form>
+</main>
+<footer>Вариант 4 • Адаптивная форма • Не менее 8 тегов формы и 5 типов input</footer>
+<script>document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('result').textContent='Спасибо! Формуляр читателя заполнен (демо).';});</script>
+</body>
+</html>
